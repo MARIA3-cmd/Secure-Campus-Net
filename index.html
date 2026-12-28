@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Campus Net</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header"><div class="brand"><span class="logo">SC</span><div><b>Secure Campus Net</b><small>University Networking System</small></div></div><button class="menu" id="menu">☰</button></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+  <p class="nav-title">MAIN MENU</p>
+  <button class="nav active" data-page="dashboard">⌂ &nbsp; Dashboard</button>
+  <button class="nav" data-page="topology">⌘ &nbsp; Network Topology</button>
+  <button class="nav" data-page="devices">▣ &nbsp; Departments & Devices</button>
+  <button class="nav" data-page="ip">⌗ &nbsp; IP & VLAN Management</button>
+  <button class="nav" data-page="security">▤ &nbsp; Security Center</button>
+  <button class="nav" data-page="simulation">⇄ &nbsp; Network Simulation</button>
+  <button class="nav" data-page="monitor">◉ &nbsp; Live Monitoring</button>
+  <button class="nav" data-page="reports">▧ &nbsp; Reports & Logs</button>
+  <div class="side-note"><b>Secure Campus Net</b><p>A simple system to manage, simulate and monitor a university network.</p></div>
+</aside>
+<main class="main">
+<section class="page show" id="dashboard"><div class="heading"><div><h1>Dashboard</h1><p>Welcome to the University Networking System.</p></div></div>
+<div class="summary">
+ <div class="summary-card"><span>Total Devices</span><b id="total">12</b></div><div class="summary-card"><span>Departments</span><b>6</b></div><div class="summary-card"><span>Online Devices</span><b id="online">10</b></div><div class="summary-card"><span>Offline Devices</span><b id="offline">2</b></div>
+</div>
+<div class="box"><h2>Project Overview</h2><p>Secure Campus Net is a web-based system that represents a university network. It helps the administrator manage devices, IP addresses and VLANs, apply security rules, simulate communication and monitor network devices.</p></div>
+<div class="box"><h2>Network Departments</h2><div class="simple-grid" id="departmentOverview"></div></div>
+<div class="box"><h2>Recent Network Activity</h2><div id="recentActivity" class="activity"></div></div>
+</section>
+<section class="page" id="topology"><div class="heading"><div><h1>Network Topology</h1><p>Simple logical view of the university network.</p></div></div>
+<div class="box topology"><div class="top-node">INTERNET / ROUTER<br><small>Core Network</small></div><div class="down-line"></div><div class="top-node switch">MAIN NETWORK SWITCH<br><small>Connects all departments</small></div><div class="down-line"></div><div class="simple-grid" id="topologyGrid"></div><p class="hint">This is a logical representation of the proposed network. It does not control physical routers or switches.</p></div>
+</section>
+<section class="page" id="devices"><div class="heading"><div><h1>Departments & Devices</h1><p>View and manage devices in each department.</p></div><button class="btn" id="addDevice">+ Add Device</button></div>
+<div class="box"><div class="filters"><input id="searchDevice" placeholder="Search device or IP address"><select id="filterDepartment"><option value="">All Departments</option></select></div><div class="table-wrap"><table><thead><tr><th>Device Name</th><th>Type</th><th>IP Address</th><th>Department</th><th>VLAN</th><th>Status</th><th>Action</th></tr></thead><tbody id="deviceTable"></tbody></table></div></div>
+</section>
+<section class="page" id="ip"><div class="heading"><div><h1>IP & VLAN Management</h1><p>Department networks, VLAN IDs and subnet details.</p></div></div>
+<div class="box"><div class="table-wrap"><table><thead><tr><th>Department</th><th>VLAN ID</th><th>Network Address</th><th>Default Gateway</th></tr></thead><tbody id="vlanTable"></tbody></table></div></div>
+<div class="box"><h2>Subnet Calculator</h2><div class="form-grid"><label>IP Address<input id="ipAddress" placeholder="192.168.10.5" value="192.168.10.5"></label><label>Prefix Length<select id="prefix"><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>16</option></select></label><button class="btn" id="calculate">Calculate</button></div><p class="result" id="subnetResult">Enter an IP address to calculate its subnet details.</p></div>
+</section>
+<section class="page" id="security"><div class="heading"><div><h1>Security Center</h1><p>Create rules to allow or block communication between departments.</p></div><button class="btn" id="addRule">+ Add Rule</button></div>
+<div class="box"><p class="hint">Rules are checked according to priority. The first matching rule decides whether communication is allowed or blocked.</p><div class="table-wrap"><table><thead><tr><th>Priority</th><th>Source</th><th>Destination</th><th>Service</th><th>Action</th><th></th></tr></thead><tbody id="rulesTable"></tbody></table></div></div>
+</section>
+<section class="page" id="simulation"><div class="heading"><div><h1>Network Simulation</h1><p>Test communication between two departments.</p></div></div>
+<div class="box narrow"><label>Source Department<select id="source"></select></label><label>Destination Department<select id="destination"></select></label><label>Protocol / Service<select id="protocol"><option>Any</option><option>HTTP (80)</option><option>HTTPS (443)</option><option>SSH (22)</option><option>ICMP (Ping)</option><option>DNS (53)</option></select></label><button class="btn" id="simulate">Check Connection</button><div id="simulationResult" class="result">Select departments and check the connection.</div></div>
+</section>
+<section class="page" id="monitor"><div class="heading"><div><h1>Live Monitoring</h1><p>View the current sample status of monitored devices.</p></div><button class="btn light" id="refresh">Refresh</button></div>
+<div class="notice">Note: This frontend currently shows sample device status. Real ICMP ping, latency, packet loss and TCP port checking will be connected through the Python backend.</div>
+<div class="box"><div class="table-wrap"><table><thead><tr><th>Device</th><th>IP Address</th><th>Status</th><th>Latency</th></tr></thead><tbody id="monitorTable"></tbody></table></div></div>
+<div class="box"><h2>Port Checker (Demo)</h2><div class="form-grid"><label>Host / IP<input id="host" value="192.168.10.1"></label><label>Port<select id="port"><option>80</option><option>443</option><option>22</option></select></label><button class="btn" id="checkPort">Check Port</button></div><p class="result" id="portResult">Choose a port and check its sample status.</p></div>
+</section>
+<section class="page" id="reports"><div class="heading"><div><h1>Reports & Logs</h1><p>View simulation activity and network events.</p></div><button class="btn" id="export">Export CSV</button></div>
+<div class="box"><div class="table-wrap"><table><thead><tr><th>Time</th><th>Activity</th><th>Details</th><th>Result</th></tr></thead><tbody id="logsTable"></tbody></table></div></div>
+</section>
+</main></div>
+<div class="modal-bg" id="deviceModal"><div class="modal"><button class="x" data-close="deviceModal">×</button><h2>Add New Device</h2><form id="deviceForm"><label>Device Name<input name="name" required></label><label>Device Type<select name="type"><option>Computer</option><option>Switch</option><option>Router</option><option>Server</option><option>Access Point</option><option>Printer</option></select></label><label>IP Address<input name="ip" placeholder="192.168.10.10" required></label><label>Department<select name="department" id="deviceDepartment"></select></label><button class="btn">Save Device</button></form></div></div>
+<div class="modal-bg" id="ruleModal"><div class="modal"><button class="x" data-close="ruleModal">×</button><h2>Add Security Rule</h2><form id="ruleForm"><label>Source Department<select name="source" class="departments"></select></label><label>Destination Department<select name="destination" class="departments"></select></label><label>Service<select name="service"><option>Any</option><option>HTTP (80)</option><option>HTTPS (443)</option><option>SSH (22)</option><option>ICMP (Ping)</option><option>DNS (53)</option></select></label><label>Action<select name="action"><option>Block</option><option>Allow</option></select></label><button class="btn">Save Rule</button></form></div></div>
+<div class="toast" id="toast"></div><script src="script.js"></script>
+</body></html>
